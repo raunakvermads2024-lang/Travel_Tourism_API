@@ -10,6 +10,8 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', path='/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/discovery.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/famous-places.css') }}">
 </head>
 
 <body>
@@ -20,8 +22,17 @@
 
         <div class="nav-links">
             <a href="/">Home</a>
-            <a href="#destinations">Destinations</a>
+            <a href="#discover-app">Discover</a>
+            <a href="#famous-places">Famous Places</a>
+            <a href="#budget-planner">Plan on a budget</a>
+            <a href="#destinations">Directory</a>
             <a href="#add-place">Add Destination</a>
+            {% if current_user %}
+            <span class="nav-account" title="Signed in as {{ current_user.email }}">{{ current_user.name }}</span>
+            <form class="nav-logout" action="/logout" method="post"><button type="submit">Sign out</button></form>
+            {% else %}
+            <a class="nav-login" href="/login">Sign in</a>
+            {% endif %}
         </div>
     </nav>
 
@@ -42,12 +53,126 @@
                 and make unforgettable memories.
             </p>
 
-            <a href="#destinations" class="hero-btn">
-                Explore Destinations
+            <a href="#discover-app" class="hero-btn">
+                Discover places
             </a>
 
         </div>
 
+    </section>
+
+    <section class="famous-places" id="famous-places" aria-labelledby="famousPlacesHeading">
+        <div class="famous-shell">
+            <header class="famous-heading">
+                <div><p class="discover-eyebrow">TWO STATES, A THOUSAND STORIES</p><h2 id="famousPlacesHeading">Famous &amp; tourist places.</h2><p>Explore the forts, sacred places, forests and hill country of Madhya Pradesh and Rajasthan.</p></div>
+                <span class="famous-count" id="famousCount" aria-live="polite"></span>
+            </header>
+            <div class="famous-state-tabs" role="group" aria-label="Filter by state">
+                <button type="button" class="famous-state-tab is-active" data-state="all" aria-pressed="true">All</button>
+                <button type="button" class="famous-state-tab" data-state="Madhya Pradesh" aria-pressed="false">Madhya Pradesh</button>
+                <button type="button" class="famous-state-tab" data-state="Rajasthan" aria-pressed="false">Rajasthan</button>
+            </div>
+            <div class="famous-category-tabs" role="group" aria-label="Filter by category">
+                <button type="button" class="famous-category-tab is-active" data-category="all" aria-pressed="true">All categories</button>
+                <button type="button" class="famous-category-tab" data-category="Heritage" aria-pressed="false">Heritage</button>
+                <button type="button" class="famous-category-tab" data-category="Wildlife" aria-pressed="false">Wildlife</button>
+                <button type="button" class="famous-category-tab" data-category="Spiritual" aria-pressed="false">Spiritual</button>
+                <button type="button" class="famous-category-tab" data-category="Hill Station" aria-pressed="false">Hill Station</button>
+            </div>
+            <div class="famous-grid" id="famousGrid" aria-live="polite"></div>
+            <p class="famous-note">Visitor details are a guide. Confirm current entry fees, opening times, permits and seasonal access with the official site before travelling.</p>
+        </div>
+    </section>
+    <div class="famous-modal" id="famousPlaceModal" aria-hidden="true">
+        <div class="famous-modal-backdrop" data-famous-close></div>
+        <section class="famous-dialog" role="dialog" aria-modal="true" aria-labelledby="famousModalTitle">
+            <button class="famous-close" type="button" data-famous-close aria-label="Close destination details">×</button>
+            <div id="famousModalContent"></div>
+        </section>
+    </div>
+
+    <section class="discover-app" id="discover-app">
+        <div class="discover-shell">
+            <header class="discover-heading">
+                <div><p class="discover-eyebrow">EXPLORE INDIA, YOUR WAY</p><h2>Find places worth the journey.</h2><p>Restaurants, landmarks, local favourites and the stories behind them.</p></div>
+                <span class="discover-live"><i></i> Curated India guide</span>
+            </header>
+            <form class="discover-search" id="discoverForm">
+                <span class="discover-search-icon">⌕</span>
+                <input id="discoverQuery" type="search" placeholder="Try “street food in Indore” or “quiet places in Goa”" autocomplete="off" aria-label="Search places, restaurants, cities or experiences">
+                <button id="discoverVoice" type="button" class="discover-mic" title="Voice search" aria-label="Voice search">♩</button>
+                <button class="discover-submit" type="submit">Explore <span>→</span></button>
+            </form>
+            <div class="discover-tools"><button type="button" id="discoverNear" class="discover-near">◎ <span>Near me</span></button><label class="discover-radius">Within <select id="discoverRadius"><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option></select></label><span id="discoverLocation" class="discover-location">Search anywhere in India</span></div>
+            <div class="discover-filters" role="group" aria-label="Filter discoveries">
+                <button class="filter-pill active" data-filter="all" type="button">All</button><button class="filter-pill" data-filter="tourist" type="button">✦ Tourist places</button><button class="filter-pill" data-filter="restaurant" type="button">♨ Best restaurants</button><button class="filter-pill" data-filter="heritage" type="button">⌂ Heritage &amp; temples</button><button class="filter-pill" data-filter="nature" type="button">♧ Hill stations &amp; nature</button><button class="filter-pill" data-filter="food" type="button">☕ Cafes &amp; street food</button>
+            </div>
+            <div class="discover-results-head"><div><p class="discover-eyebrow">HANDPICKED FOR YOU</p><h3 id="discoverTitle">Discover across India</h3></div><span id="discoverCount"></span></div>
+            <p id="discoverStatus" class="discover-status" role="status" aria-live="polite"></p>
+            <div class="discover-grid" id="discoverGrid" aria-live="polite"></div>
+            <section class="travel-assistant" aria-labelledby="travelAssistantTitle">
+                <div class="travel-assistant-heading"><div><p class="discover-eyebrow">GEMINI TRAVEL ASSISTANT</p><h3 id="travelAssistantTitle">Plan a trip with a little help.</h3><p>Ask for ideas, routes, or a day-by-day plan around India.</p></div><span class="assistant-badge">AI trip ideas</span></div>
+                <div class="assistant-suggestions" aria-label="Suggested questions"><button type="button" data-assistant-prompt="Plan a 3-day Rajasthan trip for a first-time visitor.">3 days in Rajasthan</button><button type="button" data-assistant-prompt="Suggest a relaxed weekend trip in Madhya Pradesh.">Weekend in Madhya Pradesh</button><button type="button" data-assistant-prompt="Which Indian national parks are good for a first wildlife trip?">Wildlife trip ideas</button></div>
+                <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions text"><p class="assistant-message assistant-message-bot">Hi! Tell me where you’re going, how long you have, and what you enjoy. I’ll help shape a practical plan.</p></div>
+                <form class="assistant-form" id="assistantForm"><label class="sr-only" for="assistantInput">Ask the travel assistant</label><textarea id="assistantInput" maxlength="1600" rows="2" placeholder="e.g. Plan two days in Ujjain and nearby heritage places" required></textarea><button type="submit">Ask Gemini <span>↗</span></button></form>
+                <p class="assistant-note">Your chat is sent to Google Gemini to generate replies and isn’t saved by this site. Confirm current fares, hours, and entry rules with official sources.</p>
+            </section>
+        </div>
+    </section>
+    <div class="place-modal" id="placeModal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><section class="place-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" data-close-modal aria-label="Close details">×</button><div id="placeModalContent"></div></section></div>
+
+    <section class="trip-planner" id="budget-planner">
+        <div class="trip-planner-shell">
+            <header class="trip-planner-heading">
+                <div><p class="discover-eyebrow">TRAVEL WELL, SPEND MINDFULLY</p><h2>Plan on a budget.</h2><p>A practical starter itinerary with a clear daily cap and a little room for the unexpected.</p></div>
+                <span class="planner-badge">₹ Rupee-wise planning</span>
+            </header>
+            <form class="planner-form" id="budgetPlannerForm">
+                <label>Destination<input id="plannerDestination" list="plannerDestinationOptions" value="Jaipur" maxlength="100" placeholder="e.g. Goa" required><datalist id="plannerDestinationOptions"><option value="Jaipur"><option value="Goa"><option value="Munnar"><option value="Varanasi"></datalist></label>
+                <label>Origin city <span>(optional)</span><input id="plannerOrigin" maxlength="80" placeholder="e.g. Indore"></label>
+                <label>Total budget (₹)<input id="plannerBudget" type="number" min="500" max="1000000" step="100" value="5000" required></label>
+                <label>Trip duration<select id="plannerDays"><option value="1">1 day</option><option value="2" selected>2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option></select></label>
+                <label>Travellers<select id="plannerTravelers"><option value="1">Solo · 1</option><option value="2">Couple · 2</option><option value="4">Family / group · 4</option><option value="6">Larger group · 6</option></select></label>
+                <label>Travel style<select id="plannerStyle"><option value="food">Food &amp; culture</option><option value="adventure">Adventure &amp; sports</option><option value="sightseeing" selected>Sightseeing</option><option value="relaxed">Relaxed</option></select></label>
+                <label class="planner-tradeoff"><input id="plannerCheapStay" type="checkbox"><span><b>Cheaper stay → more adventure budget</b><small>Shift 9% of your trip budget from lodging to experiences.</small></span></label>
+                <button class="planner-submit" type="submit">Build my starter plan <span>→</span></button>
+            </form>
+            <div class="planner-result" id="budgetPlannerResult" aria-live="polite"><div class="planner-empty"><span>₹</span><h3>Your itinerary is taking shape</h3><p>Choose a destination, set your budget and build a plan.</p></div></div>
+        </div>
+    </section>
+
+    <section class="geo-discovery" id="smart-search">
+        <div class="section-heading">
+            <p class="tagline">SMART DESTINATION FINDER</p>
+            <h2>Find the right place for your trip</h2>
+            <p>Describe the mood or activity you want. Search nearby or choose a city.</p>
+        </div>
+
+        <form class="geo-search" id="smartSearchForm">
+            <label class="geo-query-label" for="smartQuery">What would you like to discover?</label>
+            <div class="geo-query-row">
+                <input id="smartQuery" name="q" type="search" maxlength="300"
+                    placeholder="Try “peaceful gardens for a sunset walk”" required>
+                <button class="voice-button" id="voiceSearch" type="button" aria-label="Search by voice" title="Search by voice">🎙</button>
+                <button class="geo-submit" type="submit">Find places</button>
+            </div>
+            <div class="geo-controls">
+                <button class="near-me-button" id="nearMeButton" type="button" aria-pressed="false">◎ Use my location</button>
+                <label class="fallback-city-label" for="fallbackCity">Or search a city
+                    <input id="fallbackCity" type="text" maxlength="120" placeholder="e.g. Jaipur">
+                </label>
+                <label class="radius-control" for="radiusSlider">
+                    <span>Search radius</span>
+                    <input id="radiusSlider" type="range" min="5" max="100" step="5" value="25">
+                    <output id="radiusValue" for="radiusSlider">25 km</output>
+                </label>
+            </div>
+            <p class="geo-privacy-note">Your browser asks before sharing location. Coordinates are used only for this search.</p>
+        </form>
+
+        <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
+        <div id="searchWeather" class="search-weather" aria-live="polite"></div>
+        <div id="smartResults" class="smart-results"></div>
     </section>
 
 
@@ -66,14 +191,21 @@
 
 
         <!-- Search -->
-        <form action="/" method="get" class="search-box">
+        <form action="/" method="get" class="search-box" id="destinationCityForm">
 
             <input
                 type="text"
                 name="city"
-                placeholder="Search destination by city..."
+                placeholder="Search place, city, district, or state..."
                 value="{{ city or '' }}"
             >
+
+            <select name="state" aria-label="Filter by state or union territory">
+                <option value="">All States &amp; UTs</option>
+                {% for region in states|default(destinations|map(attribute='state')|unique|sort) %}
+                <option value="{{ region }}" {% if (state|default(request.query_params.get('state', ''))) == region %}selected{% endif %}>{{ region }}</option>
+                {% endfor %}
+            </select>
 
             <button type="submit">Search</button>
 
@@ -81,11 +213,36 @@
 
         </form>
 
+        {% set directory_state = state|default(request.query_params.get('state', '')) %}
+        {% set directory_city = city|default(request.query_params.get('city', '')) %}
+        {% set directory_rows = destinations %}
+        {% if directory_state and total_count is not defined %}
+            {% set directory_rows = destinations|selectattr('state', 'equalto', directory_state)|list %}
+        {% endif %}
+        {% set directory_count = total_count|default(directory_rows|length) %}
+        {% set directory_page_size = page_size|default(24) %}
+        {% set directory_total_pages = total_pages|default((directory_count + directory_page_size - 1) // directory_page_size) %}
+        {% set requested_page = page|default(request.query_params.get('page', '1')|int) %}
+        {% set directory_page = [requested_page, 1]|max %}
+        {% set directory_page = [directory_page, directory_total_pages]|min %}
+        {% if total_count is defined %}
+            {% set directory_page_rows = destinations %}
+        {% else %}
+            {% set directory_start = (directory_page - 1) * directory_page_size %}
+            {% set directory_page_rows = directory_rows[directory_start:directory_start + directory_page_size] %}
+        {% endif %}
+        {% set directory_states = states|default(destinations|map(attribute='state')|unique|sort) %}
+
+        <div class="directory-summary">
+            <span>{{ directory_count }} places listed across India</span>
+            {% if directory_count > directory_page_size %}<span>Page {{ directory_page }} of {{ directory_total_pages }}</span>{% endif %}
+        </div>
+
 
         <!-- Destination Cards -->
         <div class="destination-grid">
 
-            {% for place in destinations %}
+            {% for place in directory_page_rows %}
 
             <div class="destination-card">
 
@@ -124,6 +281,14 @@
             {% endfor %}
 
         </div>
+
+        {% if directory_total_pages > 1 %}
+        <nav class="directory-pagination" aria-label="Destination pages">
+            {% if directory_page > 1 %}<a href="/?city={{ directory_city|urlencode }}&amp;state={{ directory_state|urlencode }}&amp;page={{ directory_page - 1 }}">← Previous</a>{% endif %}
+            <span>Page {{ directory_page }} / {{ directory_total_pages }}</span>
+            {% if directory_page < directory_total_pages %}<a href="/?city={{ directory_city|urlencode }}&amp;state={{ directory_state|urlencode }}&amp;page={{ directory_page + 1 }}">Next →</a>{% endif %}
+        </nav>
+        {% endif %}
 
     </section>
 
@@ -165,6 +330,14 @@
                 <input type="number" name="entry_fee"
                        placeholder="Entry Fee (₹)" min="0" step="0.01"
                        value="0">
+
+                <input type="text" name="district" placeholder="District (optional)">
+
+                <input type="text" name="category_tags" placeholder="Tags, comma separated (e.g. garden, heritage)">
+
+                <input type="number" name="latitude" placeholder="Latitude (optional)" min="-90" max="90" step="any">
+
+                <input type="number" name="longitude" placeholder="Longitude (optional)" min="-180" max="180" step="any">
 
                 <textarea name="description"
                           placeholder="Write a short description..."
@@ -327,6 +500,269 @@ async function searchPlaces() {
 
 </script>
 
+<script>
+(() => {
+    const form = document.getElementById("smartSearchForm");
+    const queryInput = document.getElementById("smartQuery");
+    const cityInput = document.getElementById("fallbackCity");
+    const nearMeButton = document.getElementById("nearMeButton");
+    const radiusSlider = document.getElementById("radiusSlider");
+    const radiusValue = document.getElementById("radiusValue");
+    const status = document.getElementById("searchStatus");
+    const results = document.getElementById("smartResults");
+    const weather = document.getElementById("searchWeather");
+    let userLocation = null;
+
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+    const list = values => Array.isArray(values) ? values.filter(Boolean) : [];
+    const labeled = (label, value) => value ? `<div class="detail-item"><b>${esc(label)}</b><span>${esc(value)}</span></div>` : "";
+    const tags = values => list(values).map(value => `<span class="vibe-tag">${esc(value)}</span>`).join("");
+    const fetchWithTimeout = (url, timeoutMs = 6000) => {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+        return fetch(url, { signal: controller.signal }).finally(() => window.clearTimeout(timer));
+    };
+
+    radiusSlider.addEventListener("input", () => { radiusValue.value = `${radiusSlider.value} km`; });
+
+    nearMeButton.addEventListener("click", () => {
+        if (userLocation) {
+            userLocation = null;
+            nearMeButton.setAttribute("aria-pressed", "false");
+            nearMeButton.textContent = "◎ Use my location";
+            status.textContent = "Nearby search turned off. Enter a city to continue.";
+            return;
+        }
+        if (!navigator.geolocation) {
+            status.textContent = "Location is unavailable in this browser. Enter a city instead.";
+            return;
+        }
+        status.textContent = "Waiting for location permission…";
+        navigator.geolocation.getCurrentPosition(position => {
+            userLocation = { lat: position.coords.latitude, lon: position.coords.longitude };
+            nearMeButton.setAttribute("aria-pressed", "true");
+            nearMeButton.textContent = "✓ Using my location";
+            cityInput.value = "";
+            status.textContent = "Location ready. Choose a search radius and find places.";
+        }, error => {
+            userLocation = null;
+            status.textContent = error.code === error.PERMISSION_DENIED
+                ? "Location permission was declined. Enter a city to search instead."
+                : "Could not read your location. Enter a city to search instead.";
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+    });
+
+    cityInput.addEventListener("input", () => {
+        if (cityInput.value.trim()) {
+            userLocation = null;
+            nearMeButton.setAttribute("aria-pressed", "false");
+            nearMeButton.textContent = "◎ Use my location";
+        }
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const voiceButton = document.getElementById("voiceSearch");
+    if (SpeechRecognition) {
+        voiceButton.addEventListener("click", () => {
+            const recognizer = new SpeechRecognition();
+            recognizer.lang = "en-IN";
+            recognizer.interimResults = false;
+            recognizer.onresult = event => { queryInput.value = event.results[0][0].transcript; queryInput.focus(); };
+            recognizer.onerror = () => { status.textContent = "Voice search could not start. You can type your search instead."; };
+            recognizer.start();
+        });
+    } else {
+        voiceButton.disabled = true;
+        voiceButton.title = "Voice search is not supported in this browser";
+    }
+
+    function renderCard(place) {
+        const address = [place.district, place.city, place.state].filter(Boolean).join(", ");
+        const distance = place.distance_km == null ? "" : `${place.distance_km} km away`;
+        const travel = place.estimated_travel_minutes == null ? "" : `~${place.estimated_travel_minutes} min at 30 km/h (straight-line estimate)`;
+        const fee = place.entry_fee > 0 ? `₹${place.entry_fee}` : (place.fee_details && Object.keys(place.fee_details).length ? "See fee details" : "Fee not listed");
+        const mapUrl = place.latitude == null || place.longitude == null ? "" : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.latitude},${place.longitude}`)}`;
+        const itinerary = list(place.nearby_itinerary).map(item => `<li>${esc(item.name)}${item.distance_km != null ? ` <small>${esc(item.distance_km)} km</small>` : ""}</li>`).join("");
+        const tips = list(place.local_tips).map(tip => `<li>${esc(tip)}</li>`).join("");
+        const fees = place.fee_details && Object.keys(place.fee_details).length
+            ? `<p class="fee-details">${Object.entries(place.fee_details).map(([key, value]) => `<span><b>${esc(key)}:</b> ${esc(value)}</span>`).join("")}</p>` : "";
+        const mapLink = mapUrl ? `<a class="map-link" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Open map ↗</a>` : "";
+        const booking = place.booking_url && /^https?:\/\//i.test(place.booking_url)
+            ? `<a class="booking-link" href="${esc(place.booking_url)}" target="_blank" rel="noopener noreferrer">Website / tickets ↗</a>` : "";
+        const infoLink = place.information_url && /^https?:\/\//i.test(place.information_url)
+            ? `<a class="booking-link" href="${esc(place.information_url)}" target="_blank" rel="noopener noreferrer">Background info ↗</a>` : "";
+        return `<article class="smart-card">
+            <div class="smart-card-top"><div><span class="location">${esc(address || "India")}</span><h3>${esc(place.name)}</h3></div>${distance ? `<span class="distance-pill">${esc(distance)}</span>` : ""}</div>
+            <p class="smart-description">${esc(place.description || place.famous_for || "A destination from the travel directory.")}</p>
+            <div class="smart-tags">${tags(place.category_tags)}${tags(place.vibe_tags)}</div>
+            <div class="smart-detail-grid">
+                ${labeled("Entry", fee)}${labeled("Hours", place.opening_hours)}${labeled("Weekly closure", place.closed_days)}
+                ${labeled("Best season", place.best_months)}${labeled("Ideal time", place.ideal_time)}
+                ${labeled("Suggested visit", place.average_duration_minutes ? `${place.average_duration_minutes} min` : "")}
+                ${labeled("Crowds", place.crowd_level)}${labeled("Travel estimate", travel)}
+                ${labeled("Nearest rail", place.railway_station)}${labeled("Nearest airport", place.airport)}
+                ${labeled("Local transport", list(place.transport_options).join(", "))}
+                ${labeled("Wheelchair access", place.wheelchair_accessible)}${labeled("Parking", place.parking_available)}
+            </div>${fees}
+            ${tips ? `<div class="smart-extra"><b>Know before you go</b><ul>${tips}</ul></div>` : ""}
+            ${itinerary ? `<div class="smart-extra"><b>Nearby within 3 km</b><ul>${itinerary}</ul></div>` : ""}
+            <div class="smart-card-footer">${place.rating ? `<span>★ ${esc(place.rating)}${place.review_count ? ` · ${esc(place.review_count)} reviews` : ""}</span>` : ""}${mapLink}${booking}${infoLink}</div>
+        </article>`;
+    }
+
+    function renderGoogleCard(place) {
+        const mapUrl = place.maps_url && /^https:\/\//i.test(place.maps_url)
+            ? place.maps_url
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.latitude},${place.longitude}`)}`;
+        const website = place.website_url && /^https:\/\//i.test(place.website_url)
+            ? `<a class="booking-link" href="${esc(place.website_url)}" target="_blank" rel="noopener noreferrer">Website ↗</a>` : "";
+        return `<article class="smart-card google-live-card">
+            <div class="smart-card-top"><div><span class="location">Google Places · live result</span><h3>${esc(place.name)}</h3></div><span class="distance-pill">${esc(place.distance_km)} km away</span></div>
+            <p class="smart-description">${esc(place.address || "Address unavailable")}</p>
+            <div class="smart-tags">${tags(place.category_tags)}</div>
+            <div class="smart-detail-grid">
+                ${labeled("Rating", place.rating ? `★ ${place.rating}${place.review_count ? ` · ${place.review_count} reviews` : ""}` : "Not rated")}
+                ${labeled("Hours", place.opening_hours)}
+            </div>
+            <div class="smart-card-footer"><span>Google Places</span><a class="map-link" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">View in Google Maps ↗</a>${website}</div>
+        </article>`;
+    }
+
+    function curatedCityPlaces(city, query) {
+        if ((city || "").trim().toLowerCase() !== "indore") return [];
+        const center = { latitude: 22.7196, longitude: 75.8577 };
+        const places = [
+            { name: "Meghdoot Garden", latitude: 22.7530, longitude: 75.8880, description: "Garden and park in Indore.", category_tags: ["garden", "park"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Atal Bihari Vajpayee Regional Park", latitude: 22.6771, longitude: 75.8559, description: "Regional park in Indore.", category_tags: ["park", "garden"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Rajwada Palace", latitude: 22.7184, longitude: 75.8552, description: "Historic Holkar palace in central Indore.", category_tags: ["heritage", "palace", "historic"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Lal Bagh Palace", latitude: 22.7001, longitude: 75.8471, description: "Historic palace of the Holkar dynasty in Indore.", category_tags: ["heritage", "palace", "historic"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Kanch Mandir", latitude: 22.7470, longitude: 75.8690, description: "Jain temple known for its glass and mirror work.", category_tags: ["temple", "spiritual", "architecture"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Khajrana Ganesh Mandir", latitude: 22.7312, longitude: 75.9081, description: "Ganesh temple in Indore.", category_tags: ["temple", "spiritual"], information_url: "https://imcindore.mp.gov.in/tourism" },
+            { name: "Ralamandal Wildlife Sanctuary", latitude: 22.6495, longitude: 75.9180, description: "Wildlife sanctuary on the outskirts of Indore.", category_tags: ["wildlife", "sanctuary", "nature"], information_url: "https://imcindore.mp.gov.in/tourism" }
+        ];
+        const stopWords = new Set(["a", "an", "the", "in", "near", "me", "to", "visit", "places", "place", "find", "show", "beautiful", "best", "around", "indore"]);
+        const terms = (query || "").toLowerCase().match(/[a-z]+/g)?.filter(word => !stopWords.has(word)) || [];
+        const matching = terms.length ? places.filter(place => {
+            const content = `${place.name} ${place.description} ${place.category_tags.join(" ")}`.toLowerCase();
+            return terms.some(term => content.includes(term) || content.includes(term.replace(/s$/, "")));
+        }) : places;
+        const selected = matching.length ? matching : places;
+        const radians = value => value * Math.PI / 180;
+        return selected.map(place => {
+            const dLat = radians(place.latitude - center.latitude);
+            const dLon = radians(place.longitude - center.longitude);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(radians(center.latitude)) * Math.cos(radians(place.latitude)) * Math.sin(dLon / 2) ** 2;
+            const distance = 6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return {
+                ...place,
+                city: "Indore",
+                state: "Madhya Pradesh",
+                country: "India",
+                distance_km: Number(distance.toFixed(2)),
+                estimated_travel_minutes: Math.round(distance * 2),
+                entry_fee: 0,
+                fee_details: {},
+                vibe_tags: [],
+                nearby_itinerary: [],
+                local_tips: [],
+                transport_options: [],
+                source: "Curated city fallback"
+            };
+        });
+    }
+
+    async function loadWeather(place) {
+        if (!place || place.latitude == null || place.longitude == null) return;
+        try {
+            const params = new URLSearchParams({ lat: place.latitude, lon: place.longitude });
+            const response = await fetch(`/api/weather?${params}`);
+            if (!response.ok) return;
+            const data = await response.json();
+            const current = data.weather || {};
+            const air = data.air_quality || {};
+            weather.innerHTML = `<div><b>Current conditions near ${esc(place.name)}</b><span>${current.temperature_2m != null ? `${esc(current.temperature_2m)}°C` : "Weather unavailable"}</span>${current.relative_humidity_2m != null ? `<span>${esc(current.relative_humidity_2m)}% humidity</span>` : ""}${air.us_aqi != null ? `<span>US AQI ${esc(air.us_aqi)}</span>` : ""}<small>Open-Meteo · current data</small></div>`;
+        } catch (_) { weather.innerHTML = ""; }
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const q = queryInput.value.trim() || cityInput.value.trim();
+        if (!q) return;
+        const params = new URLSearchParams({ q, radius_km: radiusSlider.value, limit: "20" });
+        if (userLocation) {
+            params.set("lat", userLocation.lat);
+            params.set("lon", userLocation.lon);
+        } else if (cityInput.value.trim()) {
+            params.set("city", cityInput.value.trim());
+        } else {
+            status.textContent = "Use your location or enter a city to search.";
+            cityInput.focus();
+            return;
+        }
+        status.textContent = "Searching destinations…";
+        results.innerHTML = "";
+        weather.innerHTML = "";
+        const offlinePlaces = curatedCityPlaces(cityInput.value.trim(), q);
+        if (offlinePlaces.length) {
+            status.textContent = `Showing ${offlinePlaces.length} Indore places while checking the live directory…`;
+            results.innerHTML = offlinePlaces.map(renderCard).join("");
+            loadWeather(offlinePlaces[0]);
+        }
+        try {
+            const response = await fetchWithTimeout(`/api/search?${params}`, 6000);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail || "Search failed. Please try again.");
+            const googleResults = data.google_results || [];
+            if (!data.results.length && !googleResults.length) {
+                const city = cityInput.value.trim();
+                if (city && !userLocation) {
+                    status.textContent = `No indexed results for ${city}. Checking live map data…`;
+                    const liveResponse = await fetchWithTimeout(`/api/places?city=${encodeURIComponent(city)}&category=tourism.attraction`, 7000);
+                    const liveData = await liveResponse.json();
+                    if (liveResponse.ok && Array.isArray(liveData.places) && liveData.places.length) {
+                        const livePlaces = liveData.places.map(place => ({
+                            name: place.name,
+                            city: liveData.city || city,
+                            state: city.toLowerCase() === "indore" ? "Madhya Pradesh" : "",
+                            country: "India",
+                            latitude: place.latitude,
+                            longitude: place.longitude,
+                            description: place.address || "Tourist place listed in OpenStreetMap.",
+                            category_tags: place.categories || [],
+                            vibe_tags: [],
+                            nearby_itinerary: [],
+                            local_tips: [],
+                            fee_details: {},
+                            transport_options: [],
+                            source: "OpenStreetMap (live)"
+                        }));
+                        status.textContent = `${livePlaces.length} places found near ${city} from live map data.`;
+                        results.innerHTML = livePlaces.map(renderCard).join("");
+                        loadWeather(livePlaces[0]);
+                        return;
+                    }
+                }
+                if (offlinePlaces.length) {
+                    status.textContent = `Showing curated Indore places. Live map data is unavailable right now.`;
+                    return;
+                }
+                status.textContent = "No matching places found. Try a wider radius or another phrase.";
+                return;
+            }
+            status.textContent = `${data.total} places found${["nearby", "city_radius"].includes(data.location_mode) ? ` within ${data.radius_km} km` : ` around ${cityInput.value.trim()}`}.`;
+            results.innerHTML = data.results.map(renderCard).join("") + googleResults.map(renderGoogleCard).join("");
+            loadWeather(data.results[0] || googleResults[0]);
+        } catch (error) {
+            status.textContent = offlinePlaces.length
+                ? `Showing curated Indore places. Live search is unavailable right now.`
+                : error.message;
+        }
+    });
+})();
+</script>
+
 
 
     <!-- Footer -->
@@ -342,5 +778,11 @@ async function searchPlaces() {
 
     </footer>
 
+    <script src="{{ url_for('static', path='/discovery-data.js') }}"></script>
+    <script src="{{ url_for('static', path='/famous-destinations.js') }}" defer></script>
+    <script src="{{ url_for('static', path='/famous-places.js') }}" defer></script>
+    <script src="{{ url_for('static', path='/travel-experiences.js') }}"></script>
+    <script src="{{ url_for('static', path='/discovery.js') }}" defer></script>
+    <script src="{{ url_for('static', path='/budget-planner.js') }}" defer></script>
 </body>
 </html>

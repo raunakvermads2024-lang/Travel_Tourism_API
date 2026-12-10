@@ -1,0 +1,55 @@
+.famous-places{padding:76px 6vw 82px;background:#f7f6f0;color:var(--discover-ink,#19251f)}
+.famous-shell{max-width:1280px;margin:auto}
+.famous-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}
+.famous-heading h2{font:500 clamp(35px,4vw,52px)/1.06 Georgia,serif;letter-spacing:-.04em}
+.famous-heading>div>p:last-child{max-width:670px;margin:12px 0 0;color:#758078;font-size:14px;line-height:1.7}
+.famous-count{padding:9px 13px;border:1px solid #e4e7df;border-radius:99px;background:#fff;color:#58685e;font-size:11px;white-space:nowrap}
+.famous-state-tabs,.famous-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 0 9px;scrollbar-width:thin}
+.famous-category-tabs{margin:7px 0 22px}
+.famous-state-tab,.famous-category-tab{flex:0 0 auto;padding:10px 15px;border:1px solid #e3e5de;border-radius:99px;background:#fff;color:#56635a;font:inherit;font-size:12px;cursor:pointer;transition:background .18s,color .18s,border .18s}
+.famous-category-tab{padding:8px 12px;font-size:11px}
+.famous-state-tab:hover,.famous-state-tab.is-active,.famous-category-tab:hover,.famous-category-tab.is-active{border-color:#204b3a;background:#204b3a;color:#fff}
+.famous-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.famous-card{overflow:hidden;border:1px solid #e7e8e1;border-radius:15px;background:#fff;box-shadow:0 10px 34px #25392b08;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.famous-card:hover,.famous-card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 38px #25392b13;outline:2px solid #789078;outline-offset:2px}
+.famous-card-image{position:relative;height:210px;overflow:hidden;background:#e9ece5}
+.famous-card-image>img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.famous-card:hover .famous-card-image>img{transform:scale(1.035)}
+.famous-category-tag{position:absolute;top:13px;left:13px;padding:6px 9px;border:1px solid #ffffff75;border-radius:99px;background:#fffdf2e8;color:#39543c;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.famous-photo-credit{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);padding:5px 7px;border-radius:5px;background:#122019c9;color:#fff;font-size:8px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.famous-photo-credit[hidden]{display:none}.famous-photo-credit a,.famous-gallery-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.famous-card-body{padding:17px 18px 16px}
+.famous-card-location{margin:0 0 7px;color:#879187;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.famous-card-location span{padding:0 3px;color:#bd815f}
+.famous-card h3{margin:0;color:#26382d;font:500 21px/1.25 Georgia,serif;letter-spacing:-.025em}
+.famous-card-description{min-height:55px;margin:9px 0 15px;color:#788178;font-size:11px;line-height:1.65}
+.famous-card-link{display:flex;justify-content:space-between;padding-top:11px;border-top:1px solid #eff0eb;color:#456349;font-size:10px;font-weight:700}
+.famous-card-link b{font-size:14px}
+.famous-note{margin:22px 0 0;color:#899187;font-size:10px;line-height:1.65}
+.famous-empty{grid-column:1/-1;padding:50px 18px;border:1px dashed #d8dcd2;border-radius:14px;text-align:center;color:#718071}
+.famous-modal{position:fixed;z-index:1100;inset:0;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.famous-modal.is-open{opacity:1;visibility:visible}
+.famous-modal-backdrop{position:absolute;inset:0;background:#14251caa;backdrop-filter:blur(5px)}
+.famous-dialog{position:relative;z-index:1;width:min(900px,100%);max-height:min(92vh,980px);overflow:auto;border-radius:18px;background:#fff;transform:translateY(12px) scale(.99);transition:transform .24s}
+.famous-modal.is-open .famous-dialog{transform:translateY(0) scale(1)}
+.famous-close{position:sticky;z-index:4;top:12px;float:right;margin:12px 12px -48px 0;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#27372e;box-shadow:0 2px 12px #14251c27;font-size:24px;cursor:pointer}
+.famous-modal-gallery{position:relative;height:340px;background:#e9ece5}
+.famous-gallery-main{width:100%;height:100%;object-fit:cover}
+.famous-gallery-credit{position:absolute;right:14px;bottom:14px;max-width:70%;padding:7px 9px;border-radius:6px;background:#121b17b8;color:#fff;font-size:9px}
+.famous-gallery-arrow{position:absolute;top:48%;display:grid;place-items:center;width:36px;height:42px;border:0;border-radius:7px;background:#112016aa;color:#fff;font-size:25px;cursor:pointer}
+.famous-gallery-arrow.is-prev{left:14px}.famous-gallery-arrow.is-next{right:14px}
+.famous-gallery-thumbs{position:absolute;left:15px;bottom:13px;display:flex;gap:6px;max-width:55%;overflow:auto}
+.famous-gallery-thumbs button{width:52px;height:42px;flex:0 0 auto;padding:2px;border:2px solid transparent;border-radius:6px;background:#ffffffc7;cursor:pointer}
+.famous-gallery-thumbs button.is-current{border-color:#fff}.famous-gallery-thumbs img{width:100%;height:100%;border-radius:3px;object-fit:cover}
+.famous-modal-main{padding:26px 32px 34px}
+.famous-modal-main h2{font:500 clamp(29px,4vw,38px)/1.1 Georgia,serif;letter-spacing:-.035em}
+.famous-modal-intro{margin:12px 0;color:#758078;font-size:13px;line-height:1.7}
+.famous-history{margin:20px 0}.famous-history h3{margin:0 0 8px;color:#344a39;font:500 21px Georgia,serif}
+.famous-history p,.famous-info-grid p{margin:0;color:#707c72;font-size:11px;line-height:1.75}
+.famous-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:18px 0;border-top:1px solid #eceee8;border-bottom:1px solid #eceee8}
+.famous-info-grid>div{padding:13px;border:1px solid #edf0e9;border-radius:9px;background:#fbfcf9}
+.famous-info-grid small{display:block;margin-bottom:6px;color:#899387;font-size:8px;font-weight:800;letter-spacing:.13em}
+.famous-official-link{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding:13px 15px;border-radius:8px;background:#204b3a;color:#fff;text-decoration:none;font-size:11px;font-weight:700}
+.famous-official-link span{font-size:15px}
+@media(max-width:950px){.famous-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.famous-places{padding-right:5vw;padding-left:5vw}}
+@media(max-width:600px){.famous-places{padding:49px 17px 56px}.famous-heading{align-items:start;flex-direction:column;gap:13px}.famous-heading h2{font-size:37px}.famous-heading>div>p:last-child{font-size:12px}.famous-grid{grid-template-columns:1fr;gap:13px}.famous-card-image{height:220px}.famous-card-description{min-height:0}.famous-modal{padding:0;align-items:end}.famous-dialog{width:100%;max-height:94vh;border-radius:17px 17px 0 0}.famous-modal-gallery{height:250px}.famous-modal-main{padding:22px 18px 28px}.famous-info-grid{grid-template-columns:1fr}.famous-gallery-thumbs{max-width:48%}.famous-gallery-thumbs button{width:42px;height:34px}.famous-gallery-credit{right:9px;bottom:12px;font-size:8px}}

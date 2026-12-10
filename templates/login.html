@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Sign in · Explore India</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <style>
+    body{min-height:100vh;background:#f7f6f0;color:#19251f}.login-page{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}
+    .login-story{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;padding:44px clamp(32px,7vw,100px);overflow:hidden;color:white;background:linear-gradient(145deg,#173e31ee,#173e31aa),url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .login-brand{font-size:23px;font-weight:800;color:white;text-decoration:none}.login-brand span{color:#f2b879}.login-story-copy{max-width:570px;padding:60px 0}.login-kicker{font-size:11px;letter-spacing:.2em;font-weight:700;color:#e7c49f}.login-story h1{margin:18px 0;font:500 clamp(42px,6vw,76px)/1.04 Georgia,serif;letter-spacing:-.045em}.login-story p{max-width:440px;color:#ffffffc9;line-height:1.8}.login-story-foot{color:#ffffffa6;font-size:12px}
+    .login-panel{display:grid;place-items:center;padding:48px 28px}.login-card{width:min(100%,420px);padding:clamp(28px,5vw,48px);border:1px solid #e8e8df;border-radius:20px;background:#fff;box-shadow:0 22px 70px #2333280d}.login-back{color:#67736a;text-decoration:none;font-size:13px}.login-back:hover{color:#204b3a}.login-card h2{margin:38px 0 8px;font:500 36px Georgia,serif;letter-spacing:-.03em}.login-subtitle{margin-bottom:22px;color:#758078;font-size:14px;line-height:1.65}.google-button{min-height:46px}.login-message{min-height:22px;margin-top:12px;color:#9d4436;font-size:12px;line-height:1.5}.login-privacy{margin-top:22px;padding-top:18px;border-top:1px solid #edf0e9;color:#899188;font-size:11px;line-height:1.7}.login-setup{margin:12px 0;padding:10px;border-radius:9px;background:#fff6e9;color:#795d34;font-size:11px;line-height:1.6}.login-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#9aa198;font-size:11px}.login-divider:before,.login-divider:after{height:1px;flex:1;background:#e9ece6;content:""}.email-form{display:grid;gap:13px}.email-form label{display:grid;gap:6px;color:#4d5d51;font-size:12px;font-weight:600}.email-form input{width:100%;height:43px;padding:0 12px;border:1px solid #dfe5dd;border-radius:8px;background:#fff;color:#19251f;font:inherit;font-size:13px;outline:none}.email-form input:focus{border-color:#547b62;box-shadow:0 0 0 3px #547b6218}.email-submit{height:44px;border:0;border-radius:9px;background:#204b3a;color:white;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.email-submit:disabled{opacity:.65;cursor:wait}.auth-switch{display:block;margin:15px auto 0;border:0;background:none;color:#315d45;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.email-form[hidden]{display:none}
+    .nav-login,.nav-logout button{padding:8px 14px;border:1px solid #dce4dc;border-radius:999px;background:#fff;color:#204b3a!important;font-weight:700!important}.nav-logout{display:inline-flex;align-items:center}.nav-logout button{font:inherit;font-size:13px;cursor:pointer}.nav-account{align-self:center;color:#526257;font-size:13px}
+    @media(max-width:760px){.login-page{grid-template-columns:1fr}.login-story{min-height:310px;padding:28px 8%}.login-story-copy{padding:44px 0 24px}.login-story h1{font-size:48px}.login-story-foot{display:none}.login-panel{padding:32px 20px}.login-card h2{margin-top:30px}}
+  </style>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-story" aria-label="Explore India">
+      <a class="login-brand" href="/">Explore<span>India.</span></a>
+      <div class="login-story-copy"><span class="login-kicker">A LITTLE CLOSER TO EVERYWHERE</span><h1>Your next story starts here.</h1><p>Sign in to save the places you love and keep your India travel discoveries together.</p></div>
+      <span class="login-story-foot">Discover places. Experience cultures. Create memories.</span>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <a class="login-back" href="/">← Back to Explore India</a>
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in with your email and password, or continue with Google.</p>
+        {% if google_client_id %}
+        <div id="googleButton" class="google-button"></div>
+        <div class="login-divider">or use email</div>
+        {% else %}
+        <div class="login-setup">Google sign-in can be enabled by setting <code>GOOGLE_CLIENT_ID</code> in <code>.env</code>. You can use email and password below now.</div>
+        <div class="login-divider">sign in with email</div>
+        {% endif %}
+        <form id="emailLoginForm" class="email-form" autocomplete="on">
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="320" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+          <button class="email-submit" type="submit">Sign in</button>
+        </form>
+        <form id="emailRegisterForm" class="email-form" autocomplete="on" hidden>
+          <label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="320" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+          <button class="email-submit" type="submit">Create account</button>
+        </form>
+        <button id="authModeToggle" class="auth-switch" type="button">New here? Create an account</button>
+        <p id="authMessage" class="login-message" role="status" aria-live="polite"></p>
+        <p class="login-privacy">Accounts and successful login times are recorded in the website database. Passwords are stored as one-way scrypt hashes; Google passwords are never shared with this site.</p>
+      </div>
+    </section>
+  </main>
+  {% if google_client_id %}
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    const message = document.getElementById("authMessage");
+    function startGoogleSignIn() {
+      if (!window.google?.accounts?.id) return;
+      google.accounts.id.initialize({
+        client_id: {{ google_client_id | tojson }},
+        callback: async ({credential}) => {
+          message.textContent = "Verifying your Google account…";
+          try {
+            const response = await fetch("/auth/google", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({credential})
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail || "Sign-in could not be completed.");
+            window.location.assign(data.redirect || "/");
+          } catch (error) {
+            message.textContent = error.message || "Google sign-in failed. Please try again.";
+          }
+        }
+      });
+      google.accounts.id.renderButton(document.getElementById("googleButton"), {
+        type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with", width: 320
+      });
+    }
+    window.addEventListener("load", startGoogleSignIn);
+    let tries = 0;
+    const googleWait = setInterval(() => {
+      if (window.google?.accounts?.id || ++tries > 30) { clearInterval(googleWait); startGoogleSignIn(); }
+    }, 200);
+  </script>
+  {% endif %}
+  <script>
+    const loginForm = document.getElementById("emailLoginForm");
+    const registerForm = document.getElementById("emailRegisterForm");
+    const modeToggle = document.getElementById("authModeToggle");
+    const authMessage = document.getElementById("authMessage");
+    let registering = false;
+
+    modeToggle.addEventListener("click", () => {
+      registering = !registering;
+      loginForm.hidden = registering;
+      registerForm.hidden = !registering;
+      modeToggle.textContent = registering ? "Already registered? Sign in" : "New here? Create an account";
+      authMessage.textContent = "";
+    });
+
+    async function submitEmailAuth(event, form, endpoint) {
+      event.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      authMessage.textContent = registering ? "Creating your account…" : "Signing you in…";
+      const values = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(values)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "Please try again.");
+        window.location.assign(data.redirect || "/");
+      } catch (error) {
+        authMessage.textContent = error.message || "Unable to sign in. Please try again.";
+        button.disabled = false;
+      }
+    }
+    loginForm.addEventListener("submit", event => submitEmailAuth(event, loginForm, "/auth/login"));
+    registerForm.addEventListener("submit", event => submitEmailAuth(event, registerForm, "/auth/register"));
+  </script>
+</body>
+</html>
