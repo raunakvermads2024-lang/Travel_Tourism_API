@@ -3,10 +3,11 @@
   const byId = new Map(destinations.map(place => [place.id, place]));
   const grid = document.getElementById("famousGrid");
   const directory = document.getElementById("famous-places");
+  const stateTabs = document.getElementById("famousStateTabs");
   const count = document.getElementById("famousCount");
   const modal = document.getElementById("famousPlaceModal");
   const modalContent = document.getElementById("famousModalContent");
-  if (!grid || !directory || !modal || !destinations.length) return;
+  if (!grid || !directory || !stateTabs || !modal || !destinations.length) return;
 
   let selectedState = "all";
   let selectedCategory = "all";
@@ -15,6 +16,11 @@
   let photoIndex = 0;
   const photoCache = new Map();
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+
+  const states = [...new Set(destinations.map(place => place.state))].sort((a, b) => a.localeCompare(b));
+  stateTabs.innerHTML = [{ value: "all", label: "All" }, ...states.map(state => ({ value: state, label: state }))]
+    .map((item, index) => `<button type="button" class="famous-state-tab${index === 0 ? " is-active" : ""}" data-state="${esc(item.value)}" aria-pressed="${index === 0}">${esc(item.label)}</button>`)
+    .join("");
 
   function filteredDestinations() {
     return destinations.filter(place =>

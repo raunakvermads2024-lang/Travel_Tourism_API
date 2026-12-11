@@ -1,5 +1,5 @@
-/* Curated directory for Madhya Pradesh and Rajasthan. Verify live visitor
-   information before travel; fees and access schedules can change. */
+/* Curated directory for destinations across India. Official links point to
+   the relevant state/district tourism portal; verify visitor information. */
 window.FAMOUS_DESTINATIONS = [
   {
     id: "mp-khajuraho", name: "Khajuraho Group of Monuments", state: "Madhya Pradesh", city: "Khajuraho", category: "Heritage",
@@ -176,5 +176,181 @@ window.FAMOUS_DESTINATIONS = [
     howToReach: "Abu Road is the nearest railway station, about 28 km away. The last stretch is by taxi or bus; Udaipur is a major nearby airport option.",
     coordinates: { lat: 24.5926, lng: 72.7156 }, imageUrl: "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/wallpaper/desk/MA01.jpg", imageFallbackUrl: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=82",
     officialUrl: "https://www.tourism.rajasthan.gov.in/mount-abu.html", photoGallery: [{url:"https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/wallpaper/desk/MA01.jpg",author:"Rajasthan Tourism",source_url:"https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/about-rajasthan/media.html",license_url:"https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/about-rajasthan/media.html",license:"Official tourism photo · see source terms"}]
+  },
+  {
+    id: "up-varanasi-ghats", name: "Varanasi Ghats", state: "Uttar Pradesh", city: "Varanasi", category: "Spiritual",
+    shortDescription: "Historic riverfront steps along the Ganga, central to Varanasi's daily rituals and city life.",
+    historyAndDetails: "Varanasi's ghats form a long sequence of stone steps and waterfront buildings beside the Ganga. Many of today's structures were rebuilt or patronised from the 18th century onward by rulers and patrons from across India. Dashashwamedh, Assi and Manikarnika are among the best-known ghats; visitors should respect worship and cremation areas and ask before photographing people.",
+    bestTimeToVisit: "October to March for milder weather. Sunrise is a popular time to experience the riverfront; festival days are especially busy.",
+    entryFee: "Walking along public ghats is generally free. Boat rides and guided visits have separate operator charges; agree the fare before boarding.",
+    timings: "The riverfront is accessible through the day; ceremonies and boat services vary by ghat, season and local conditions.",
+    howToReach: "Varanasi has an airport and major railway stations. Taxis and autos serve the old city; some lanes near the ghats are pedestrian-only.",
+    coordinates: { lat: 25.3074, lng: 83.0104 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://varanasi.nic.in/tourist-place/ganga-ghat/", photoGallery: []
+  },
+  {
+    id: "up-kashi-vishwanath", name: "Shri Kashi Vishwanath Temple", state: "Uttar Pradesh", city: "Varanasi", category: "Spiritual",
+    shortDescription: "A major Shiva temple on the western bank of the Ganga in the sacred city of Kashi.",
+    historyAndDetails: "Dedicated to Shiva as Vishvanatha, the temple is one of the twelve Jyotirlinga shrines in Hindu tradition. The present complex stands within Varanasi's old city near the riverfront and is a central pilgrimage destination. Entry arrangements, darshan queues and security rules can change, particularly during festivals.",
+    bestTimeToVisit: "October to March is generally more comfortable. Plan around festival periods and check current crowd and booking notices.",
+    entryFee: "General darshan and special services may follow different arrangements. Use the temple's official portal for current booking and fee information.",
+    timings: "Darshan and ritual hours vary by day and festival. Check the official temple schedule before travelling.",
+    howToReach: "Varanasi airport and railway stations connect the city with major centres. The temple is in the old city; approach by local taxi or auto, then continue on foot through pedestrian lanes.",
+    coordinates: { lat: 25.3109, lng: 83.0107 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://varanasi.nic.in/tourist-place/shri-kashi-vishwanath-temple/", photoGallery: []
+  },
+  {
+    id: "ga-bom-jesus", name: "Basilica of Bom Jesus", state: "Goa", city: "Old Goa", category: "Heritage",
+    shortDescription: "A UNESCO-listed church in Old Goa, known for its Baroque architecture and the shrine of St. Francis Xavier.",
+    historyAndDetails: "Built between 1595 and 1605, the Basilica is one of Old Goa's most notable churches and preserves the relics of St. Francis Xavier. Its unplastered granite facade and richly decorated interior reflect the region's Portuguese-era religious and architectural history. Dress respectfully and follow rules during services.",
+    bestTimeToVisit: "November to February for more comfortable sightseeing; religious festivals can bring large crowds.",
+    entryFee: "General visitor access is listed as free by Goa Tourism; donations or special events may have separate arrangements.",
+    timings: "Goa Tourism lists public viewing Monday to Saturday, 9 am–5 pm, and Sunday, 11 am–5 pm. Service schedules may affect visitor access; check the portal before arrival.",
+    howToReach: "Old Goa is about 10 km from Panaji. Local buses and taxis connect Panaji and the historic church area; Goa's airports and railway stations serve the wider region.",
+    coordinates: { lat: 15.5009, lng: 73.9115 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://goa-tourism.com/church/basilica-of-bom-jesus/", photoGallery: []
+  },
+  {
+    id: "ga-baga-beach", name: "Baga Beach", state: "Goa", city: "Baga", category: "Coastal",
+    shortDescription: "A lively North Goa beach known for its shoreline, creek, restaurants and seasonal water activities.",
+    historyAndDetails: "Baga sits along the Calangute beach stretch and is a popular coastal stop in North Goa. The adjacent creek, beach shacks and seasonal markets add to the area, while water sports are operated by separate providers and depend on weather and local safety conditions. Swim only where lifeguards indicate it is safe.",
+    bestTimeToVisit: "November to February for the drier, cooler season. Monsoon conditions can affect swimming, transport and beach operations.",
+    entryFee: "Beach access is generally free; food, parking and water activities are charged separately by operators.",
+    timings: "The public shoreline is open, but water sports and beach businesses follow seasonal and operator schedules. Follow lifeguard guidance and local advisories.",
+    howToReach: "Baga is in North Goa, about 15 km from Panaji. Taxis, local buses and app-based cabs serve the coastal belt; traffic is heavy in peak season.",
+    coordinates: { lat: 15.5553, lng: 73.7517 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://goa-tourism.com/beach/baga/", photoGallery: []
+  },
+  {
+    id: "dl-qutb-minar", name: "Qutb Minar Complex", state: "Delhi", city: "New Delhi", category: "Heritage",
+    shortDescription: "A landmark early Sultanate-era tower and archaeological complex in south Delhi.",
+    historyAndDetails: "Construction of the red sandstone Qutb Minar began under Qutb-ud-din Aibak in 1199 and was continued by Iltutmish. The surrounding complex includes the Quwwat-ul-Islam mosque, Alai Darwaza, the Iron Pillar and historic tombs. The site is part of a UNESCO World Heritage property.",
+    bestTimeToVisit: "October to March for cooler outdoor walks. Arrive early to explore the open archaeological grounds.",
+    entryFee: "Ticketed entry. Delhi Tourism currently lists online and cash rates that vary by visitor category; confirm the latest rates at the official portal before visiting.",
+    timings: "Delhi Tourism lists opening from sunrise to 8 pm; access and last entry can change, so confirm before travel.",
+    howToReach: "The Qutub Minar Metro station is nearby. Delhi is served by an international airport and major rail stations; local metro, buses and taxis reach the complex.",
+    coordinates: { lat: 28.5245, lng: 77.1855 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://www.delhitourism.gov.in/tourist_place/qutab_minar.html", photoGallery: []
+  },
+  {
+    id: "dl-red-fort", name: "Red Fort (Lal Qila)", state: "Delhi", city: "Old Delhi", category: "Heritage",
+    shortDescription: "A monumental red sandstone Mughal fort at the heart of Old Delhi.",
+    historyAndDetails: "Commissioned by Mughal emperor Shah Jahan when he moved his capital to Shahjahanabad, the Red Fort was built in the 17th century. Its fortified walls enclose palaces, audience halls and gardens that reflect Mughal court life. The fort is part of Delhi's UNESCO World Heritage listing.",
+    bestTimeToVisit: "October to March for more comfortable time outdoors. Public holidays and national events can affect access.",
+    entryFee: "Ticketed entry; rates vary by visitor category and may change. Check the ASI or Delhi Tourism ticket information before visiting.",
+    timings: "The fort is generally closed on Mondays; opening and last-entry times can change. Confirm the current schedule before travel.",
+    howToReach: "Lal Qila Metro station is next to the fort. Old Delhi is connected by metro, buses, rail and road from across the National Capital Region.",
+    coordinates: { lat: 28.6562, lng: 77.2410 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://www.delhitourism.gov.in/heritage/world_heritage_monuments.html", photoGallery: []
+  },
+  {
+    id: "mh-gateway-india", name: "Gateway of India", state: "Maharashtra", city: "Mumbai", category: "Heritage",
+    shortDescription: "An early 20th-century waterfront arch and one of Mumbai's best-known city landmarks.",
+    historyAndDetails: "Built in 1924 on the Apollo Bunder waterfront, the basalt arch commemorates the 1911 royal visit of King George V and Queen Mary. It looks across Mumbai Harbour and remains a busy public gathering point. Boats to Elephanta Island depart from the nearby waterfront, subject to schedules and sea conditions.",
+    bestTimeToVisit: "October to February for milder weather. Early morning or late afternoon is often more comfortable around the waterfront.",
+    entryFee: "The public waterfront landmark is generally free to view; boat rides and nearby attractions are ticketed separately.",
+    timings: "The outdoor waterfront is accessible through the day; ferry services and nearby museums keep separate schedules.",
+    howToReach: "The Gateway is in Colaba, South Mumbai. Chhatrapati Shivaji Maharaj Terminus and Churchgate are major rail hubs; taxis and buses serve the area.",
+    coordinates: { lat: 18.9220, lng: 72.8347 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://maharashtratourism.gov.in/spotlights/the-gateway-of-india/", photoGallery: []
+  },
+  {
+    id: "mh-elephanta-caves", name: "Elephanta Caves", state: "Maharashtra", city: "Mumbai Harbour", category: "Heritage",
+    shortDescription: "A UNESCO-listed group of rock-cut cave temples on Elephanta Island, reached by ferry from Mumbai.",
+    historyAndDetails: "Carved into basalt on Gharapuri Island, the cave complex is renowned for its Shaiva sculptures, including the monumental Trimurti in Cave 1. The island also preserves archaeological remains and later historic features. Visitors should allow time for the ferry, island steps and a walk up to the caves.",
+    bestTimeToVisit: "November to February for cooler weather and calmer sightseeing. Ferry and access conditions may be affected by monsoon weather.",
+    entryFee: "The caves are ticketed; ferry fares are separate. Check the current ASI ticket rate and ferry operator schedule before travelling.",
+    timings: "The caves are generally closed on Mondays. Island ferry and site hours can change; confirm the current schedule before departure.",
+    howToReach: "Take a ferry from the Gateway of India to Elephanta Island, then walk or use the island's local transport and steps to reach the caves.",
+    coordinates: { lat: 18.9633, lng: 72.9315 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://maharashtratourism.gov.in/cave/elephanta/", photoGallery: []
+  },
+  {
+    id: "gj-sabarmati-ashram", name: "Sabarmati Ashram", state: "Gujarat", city: "Ahmedabad", category: "Heritage",
+    shortDescription: "The riverside ashram associated with Mahatma Gandhi and India's freedom movement.",
+    historyAndDetails: "Established on the banks of the Sabarmati River, the ashram was one of Gandhi's homes and a base for his work and the independence movement. The memorial museum presents photographs, letters and objects related to Gandhi's life. Check current access arrangements while redevelopment work is underway in the wider precinct.",
+    bestTimeToVisit: "November to February for a more comfortable visit to the riverside grounds and museum.",
+    entryFee: "General visitor admission is free; guided group visits should be arranged with the Ashram in advance.",
+    timings: "Visitor hours and museum access are listed by the Ashram and can change during works or events. Check the official visitor information page.",
+    howToReach: "Ahmedabad is connected by airport, railway and road. The Ashram is north of the city centre and reachable by city bus, taxi or auto.",
+    coordinates: { lat: 23.0602, lng: 72.5808 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://dr.gandhiashramsabarmati.org/en/visitor-information", photoGallery: []
+  },
+  {
+    id: "gj-adalaj-stepwell", name: "Adalaj Stepwell", state: "Gujarat", city: "Adalaj, Ahmedabad", category: "Heritage",
+    shortDescription: "An ornate 15th-century stepwell with carved galleries and a five-storey descent to the water.",
+    historyAndDetails: "Adalaj ni Vav is a carved stepwell north of Ahmedabad, built in 1499 and associated with Queen Rudabai. Its levels, columns and galleries combine practical water storage with intricate stonework. The shaded interior reveals motifs and craftsmanship from the region's medieval architecture.",
+    bestTimeToVisit: "October to March for comfortable conditions; the stepwell is a good daytime stop in the Ahmedabad area.",
+    entryFee: "Entry rules and any applicable ticket charges can change; check the Gujarat Tourism or ASI listing before visiting.",
+    timings: "Opening hours can vary by site management and season. Confirm current access details before travel.",
+    howToReach: "Adalaj is about 18 km north of central Ahmedabad. Taxis and local buses connect the village with Ahmedabad and Gandhinagar.",
+    coordinates: { lat: 23.1667, lng: 72.5800 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://gujarattourism.com/central-zone/gandhinagar/adalaj-ni-vav.html", photoGallery: []
+  },
+  {
+    id: "kl-munnar", name: "Munnar", state: "Kerala", city: "Munnar", category: "Hill Station",
+    shortDescription: "A high-range hill station known for tea gardens, mountain scenery and cool-weather walks.",
+    historyAndDetails: "Munnar lies in Kerala's Western Ghats, where tea estates, forested hills and plantation-era settlements shape the landscape. The surrounding high ranges include protected habitats and viewpoints; some areas require permits or have seasonal closures. Respect estate boundaries and check local access notices.",
+    bestTimeToVisit: "September to March is a popular period for cooler weather. Heavy monsoon rain can affect roads, trails and attraction access.",
+    entryFee: "The town and viewpoints have varied access rules; parks, museums and activities may charge separately. Check each attraction's current terms.",
+    timings: "There is no single schedule for the region; tea museums, parks and protected areas set their own hours and seasonal access.",
+    howToReach: "Cochin International Airport and Aluva railway station are common gateways. Munnar is reached by road via Adimali; buses and taxis connect the hill town.",
+    coordinates: { lat: 10.0889, lng: 77.0595 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://www.keralatourism.org/munnar/munnar-intro", photoGallery: []
+  },
+  {
+    id: "kl-alappuzha-backwaters", name: "Alappuzha Backwaters", state: "Kerala", city: "Alappuzha", category: "Coastal",
+    shortDescription: "A network of canals, lakes and village waterways best explored by boat from Alappuzha.",
+    historyAndDetails: "The backwaters around Alappuzha connect lakes, rivers and canals beside paddy fields, villages and coconut groves. Kuttanad, often called Kerala's rice bowl, lies within this watery landscape. Houseboat, canoe and public-ferry trips are operated separately; choose licensed operators and check weather conditions.",
+    bestTimeToVisit: "October to March is generally comfortable for boating. Monsoon conditions bring lush scenery but can alter services and water levels.",
+    entryFee: "There is no single entry ticket for the backwater region; boat journeys and houseboats are priced by route, duration and operator.",
+    timings: "Boat and ferry schedules vary by route and provider. Confirm departure points and current timings before setting out.",
+    howToReach: "Alappuzha is connected by rail and road; Cochin International Airport is the nearest major airport. The boat jetty and canal routes are accessible from town.",
+    coordinates: { lat: 9.4981, lng: 76.3388 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://www.keralatourism.org/districts/alappuzha/", photoGallery: []
+  },
+  {
+    id: "jh-betla", name: "Betla National Park", state: "Jharkhand", city: "Latehar", category: "Wildlife",
+    shortDescription: "A forested protected area in Palamau Tiger Reserve, with wildlife, waterfalls and historic remains.",
+    historyAndDetails: "Betla lies in Latehar district and forms the main tourism centre of Palamau Tiger Reserve. Forests and grasslands support elephants, deer, leopards and other wildlife. The area includes a historic Chero fort; sightings are never guaranteed, and visitors must follow forest permits, guide rules and seasonal advisories.",
+    bestTimeToVisit: "Jharkhand Tourism recommends November to March for wildlife viewing. Confirm park access and safari conditions before travelling.",
+    entryFee: "Park entry, safari, vehicle and guide charges may apply and change. Check the Jharkhand Forest Department's current visitor information.",
+    timings: "Park access and safari schedules are set by forest authorities and may change seasonally. Verify current hours before arrival.",
+    howToReach: "Daltonganj and Ranchi are regional rail and road gateways. Betla is reached by road in Latehar district; arrange local transport in advance.",
+    coordinates: { lat: 23.8943, lng: 84.1900 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://tourism.jharkhand.gov.in/destinationDetails/70", photoGallery: []
+  },
+  {
+    id: "jh-baidyanath-dham", name: "Baidyanath Dham", state: "Jharkhand", city: "Deoghar", category: "Spiritual",
+    shortDescription: "A major pilgrimage complex in Deoghar, home to one of the twelve Jyotirlinga shrines.",
+    historyAndDetails: "The Baba Baidyanath temple is the principal shrine in Deoghar's temple complex and one of twelve Jyotirlingas in Hindu tradition. The annual Shravan pilgrimage draws very large crowds, including devotees who travel on foot from Sultanganj. Follow temple queue and security directions, especially during mela periods.",
+    bestTimeToVisit: "October to March is generally less crowded and more comfortable. Shravan is a major pilgrimage season with heavy crowds and special arrangements.",
+    entryFee: "Darshan arrangements and special services are managed by the temple authorities; check the official shrine notices for current details.",
+    timings: "Darshan schedules can change during festivals and pilgrimage season. Confirm the current temple timetable before travel.",
+    howToReach: "Deoghar has rail connections and an airport. Local autos and taxis connect the railway station, airport and temple precinct.",
+    coordinates: { lat: 24.4859, lng: 86.6948 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://tourism.jharkhand.gov.in/destination-map/53", photoGallery: []
+  },
+  {
+    id: "ka-hampi", name: "Hampi Group of Monuments", state: "Karnataka", city: "Hampi", category: "Heritage",
+    shortDescription: "The extensive remains of the Vijayanagara capital, set among temples, granite hills and the Tungabhadra River.",
+    historyAndDetails: "Hampi was the capital of the Vijayanagara Empire and flourished from the 14th to 16th centuries. Its UNESCO-listed landscape includes temple streets, royal buildings, market remains and the celebrated Stone Chariot at Vittala Temple. It is also a living sacred landscape; respect active worship areas and monument boundaries.",
+    bestTimeToVisit: "October to February for cooler monument walks. Allow several days to explore the widely spread heritage area.",
+    entryFee: "Ticketing is monument-specific and may be managed through ASI. Confirm current rates and any combined tickets before visiting.",
+    timings: "Monument hours vary. Karnataka Tourism suggests many temples are generally open during daylight hours; verify each site's current schedule.",
+    howToReach: "Hosapete Junction is the nearest major railway station, about 13 km away. Bengaluru and Hubballi provide wider air and rail connections; continue by road.",
+    coordinates: { lat: 15.3350, lng: 76.4600 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1600100397608-f01009c0e2ab?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://karnatakatourism.org/en/destinations/hampi/", photoGallery: []
+  },
+  {
+    id: "ka-mysuru-palace", name: "Mysuru Palace", state: "Karnataka", city: "Mysuru", category: "Heritage",
+    shortDescription: "An ornate royal palace and museum at the centre of Mysuru's historic royal district.",
+    historyAndDetails: "Also known as Amba Vilas Palace, Mysuru Palace is the former seat of the Wadiyar dynasty. The present palace combines Indo-Saracenic design with richly decorated halls, courtyards and ceremonial spaces. Dasara celebrations bring special events and large visitor crowds; check official palace notices for access and photography rules.",
+    bestTimeToVisit: "October to March for milder weather; the Dasara festival is spectacular but especially busy.",
+    entryFee: "Palace entry is ticketed, with rates and visitor categories subject to change. Check current details with the palace authority before visiting.",
+    timings: "Palace and illumination schedules may differ by day and event. Verify opening hours and photography rules on the official visitor information page.",
+    howToReach: "Mysuru is connected by rail and road to Bengaluru. The palace is in the city centre and reachable by local bus, taxi or auto.",
+    coordinates: { lat: 12.3052, lng: 76.6552 }, imageUrl: "", imageFallbackUrl: "https://images.unsplash.com/photo-1600112356915-089abb8fc71a?auto=format&fit=crop&w=1200&q=82",
+    officialUrl: "https://karnatakatourism.org/en/attractions/mysuru-palace/", photoGallery: []
   }
 ];
